@@ -63,19 +63,41 @@
                 </div>
 
                 {{-- Harga --}}
-                <div class="form-control mb-6">
+                <div class="form-control mb-5">
                     <label class="label pb-1">
                         <span class="text-sm font-semibold text-gray-700">
                             Harga <span class="text-red-500">*</span>
                         </span>
                     </label>
 
-                    <input type="number" name="harga" value="{{ old('harga') }}"
+                    <input type="number" name="harga" min="0" value="{{ old('harga') }}"
                         placeholder="Masukkan harga obat..."
                         class="input input-bordered w-full rounded-lg text-sm @error('harga') input-error @enderror"
                         required>
 
                     @error('harga')
+                    <label class="label pt-1">
+                        <span class="label-text-alt text-red-500">
+                            {{ $message }}
+                        </span>
+                    </label>
+                    @enderror
+                </div>
+
+                {{-- Stok --}}
+                <div class="form-control mb-6">
+                    <label class="label pb-1">
+                        <span class="text-sm font-semibold text-gray-700">
+                            Stok <span class="text-red-500">*</span>
+                        </span>
+                    </label>
+
+                    <input type="number" name="stok" min="0" value="{{ old('stok', 0) }}"
+                        placeholder="Masukkan jumlah stok obat..."
+                        class="input input-bordered w-full rounded-lg text-sm @error('stok') input-error @enderror"
+                        required>
+
+                    @error('stok')
                     <label class="label pt-1">
                         <span class="label-text-alt text-red-500">
                             {{ $message }}

@@ -60,6 +60,11 @@
                 <i class="fas fa-hospital w-4 text-center"></i>
                 Manajemen Poli
             </a>
+            <a href="{{ route('admin.riwayat-poli.index') }}"
+            class="{{ $baseLink }} {{ request()->routeIs('admin.riwayat-poli.*') ? $active : $inactive }}">
+                <i class="fas fa-h-square w-4 text-center"></i>
+                Riwayat Pendaftaran Poli
+            </a>
             <a href="{{ route('dokter.index') }}"
                 class="{{ $baseLink }} {{ request()->routeIs('dokter.*') ? $active : $inactive }}">
                 <i class="fas fa-user-doctor w-4 text-center"></i>
@@ -76,10 +81,10 @@
                 Manajemen Obat
             </a>
             <a href="{{ route('admin.jadwal-periksa.index') }}"
-                class="{{ $baseLink ?? 'flex items-center gap-2 p-3 rounded-lg' }} {{ request()->routeIs('jadwal-periksa.*') ? ($active ?? 'bg-primary text-white') : ($inactive ?? 'text-slate-500 hover:bg-slate-100') }}">
-                <i class="fas fa-calendar-alt w-4 text-center"></i>
-                Jadwal Periksa
-            </a>
+            class="{{ $baseLink }} {{ request()->routeIs('jadwal-periksa.*') ? $active : $inactive }}">
+            <i class="fas fa-calendar-days w-4 text-center"></i>
+            Jadwal Periksa
+        </a>
             
         </div>
         @endif
@@ -125,7 +130,7 @@
             Dashboard Dokter
         </a>
         <a href="{{ route('dokter.jadwal-periksa.index') }}"
-            class="{{ $baseLink }} {{ request()->routeIs('jadwal-periksa.*') ? $active : $inactive }}">
+        class="{{ $baseLink }} {{ request()->routeIs('dokter.jadwal-periksa.*') ? $active : $inactive }}">
             <i class="fas fa-calendar-days w-4 text-center"></i>
             Jadwal Periksa
         </a>

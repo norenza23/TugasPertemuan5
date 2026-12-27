@@ -22,7 +22,7 @@
             @if ($errors->any())
             <div class="alert alert-error mb-5 rounded-xl text-[0.83rem]">
                 <i class="fas fa-circle-xmark"></i>
-                <span>{{ $errors->first() }}</span>
+                <span>Email atau password tidak cocok. Silakan coba lagi.</span>
             </div>
             @endif
 

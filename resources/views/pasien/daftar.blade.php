@@ -1,10 +1,8 @@
 <x-layouts.app title="Daftar Poli">
-
     <div class="flex items-center justify-center px-4">
         <div class="w-full max-w-3xl">
             <div class="card bg-base-100 shadow">
                 <div class="card-body">
-
                     <h2 class="text-2xl font-bold text-center mb-6">
                         🏥 Pendaftaran Poli
                     </h2>
@@ -38,7 +36,6 @@
                             <label class="font-semibold block mb-1">
                                 Nomor Rekam Medis
                             </label>
-
                             <input type="text" value="{{ $user->no_rm }}"
                                 class="w-full border-2 rounded-lg p-2 bg-gray-100" disabled>
                         </div>
@@ -48,8 +45,7 @@
                             <label class="font-semibold block mb-1">
                                 Pilih Poli
                             </label>
-
-                            <select name="id_poli" id="poliSelect" class="w-full border-2 rounded-lg p-2">
+                            <select name="id_poli" id="poliSelect" class="w-full border-2 rounded-lg p-2" required>
                                 <option value="">-- Pilih Poli --</option>
                                 @foreach ($polis as $poli)
                                 <option value="{{ $poli->id }}">
@@ -57,7 +53,6 @@
                                 </option>
                                 @endforeach
                             </select>
-
                         </div>
 
                         {{-- Pilih Jadwal --}}
@@ -65,18 +60,13 @@
                             <label class="font-semibold block mb-1">
                                 Pilih Jadwal Periksa
                             </label>
-
-                            <select name="id_jadwal" id="jadwalSelect" class="w-full border-2 rounded-lg p-2">
+                            <select name="id_jadwal" id="jadwalSelect" class="w-full border-2 rounded-lg p-2" required>
                                 <option value="">-- Pilih Jadwal --</option>
-
                                 @foreach ($jadwals as $jadwal)
-                                <option value="{{ $jadwal->id }}" data-poli="{{ $jadwal->dokter->id_poli }}">
-                                    {{ $jadwal->hari }}
-                                    {{ $jadwal->jam_mulai }} - {{ $jadwal->jam_selesai }}
-                                    Dr. {{ $jadwal->dokter->nama ?? '--' }}
+                                <option value="{{ $jadwal->id }}" data-poli="{{ $jadwal->dokter->id_poli ?? '' }}">
+                                    {{ $jadwal->hari }}, {{ $jadwal->jam_mulai }} - {{ $jadwal->jam_selesai }} (Dr. {{ $jadwal->dokter->nama ?? '--' }})
                                 </option>
                                 @endforeach
-
                             </select>
                         </div>
 
@@ -86,7 +76,7 @@
                                 Keluhan
                             </label>
                             <textarea name="keluhan" rows="3" class="w-full border-2 rounded-lg p-2"
-                                placeholder="Tulis keluhan anda..."></textarea>
+                                placeholder="Tulis keluhan anda..." required></textarea>
                         </div>
 
                         <div class="flex justify-end">
@@ -96,7 +86,6 @@
                             </button>
                         </div>
                     </form>
-
                 </div>
             </div>
         </div>
@@ -105,27 +94,44 @@
     @push('scripts')
     <script>
         document.addEventListener("DOMContentLoaded", function(){
+            const poliSelect = document.getElementById("poliSelect");
+            const jadwalSelect = document.getElementById("jadwalSelect");
+            const jadwalOptions = jadwalSelect.querySelectorAll("option");
 
-    const poliSelect = document.getElementById("poliSelect")
-    const jadwalSelect = document.getElementById("jadwalSelect")
-    const jadwalOptions = jadwalSelect.querySelectorAll("option")
+            // Kunci jadwal jika poli belum dipilih saat halaman dimuat
+            if(!poliSelect.value) {
+                jadwalSelect.disabled = true;
+            }
 
-    poliSelect.addEventListener("change", function(){
-        let poliId = this.value
-        jadwalOptions.forEach(option => {
-            if(option.value === ""){
-                option.style.display = "block"
-                return
-            }
-            if(option.dataset.poli === poliId){
-                option.style.display = "block"
-            }else{
-                option.style.display = "none"
-            }
-        })
-        jadwalSelect.value = ""
-    })
-        })
+            poliSelect.addEventListener("change", function(){
+                let poliId = this.value;
+                
+                // Buka atau kunci dropdown jadwal
+                jadwalSelect.disabled = poliId === "";
+                jadwalSelect.value = ""; // Reset pilihan jadwal
+                
+                jadwalOptions.forEach(option => {
+                    // Selalu tampilkan opsi default
+                    if(option.value === ""){
+                        option.hidden = false;
+                        option.disabled = false;
+                        return;
+                    }
+                    
+                    // Filter jadwal berdasarkan id_poli
+                    if(option.dataset.poli === poliId){
+                        option.hidden = false;
+                        option.disabled = false;
+                    } else {
+                        option.hidden = true;
+                        option.disabled = true;
+                    }
+                });
+            });
+
+            // Jalankan event change sekali untuk mereset tampilan awal
+            poliSelect.dispatchEvent(new Event("change"));
+        });
     </script>
     @endpush
 </x-layouts.app>

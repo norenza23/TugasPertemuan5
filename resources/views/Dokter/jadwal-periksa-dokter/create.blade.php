@@ -32,7 +32,7 @@
                         <input type="time" name="jam_selesai" value="{{ old('jam_selesai') }}" class="input input-bordered w-full rounded-lg @error('jam_selesai') input-error @enderror" required>
                         @error('jam_selesai') <span class="text-xs text-red-500 mt-1">{{ $message }}</span> @enderror
                     </div>
-                </div>
+                </div>  
 
                 <div class="flex gap-3">
                     <button type="submit" class="btn bg-[#2d4499] hover:bg-[#1e2d6b] text-white rounded-lg px-6"><i class="fas fa-save"></i> Simpan</button>

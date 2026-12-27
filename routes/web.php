@@ -1,21 +1,22 @@
 <?php
 
-
-use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminPoliController;
 use App\Http\Controllers\Admin\DokterController;
-use App\Http\Controllers\Admin\PasienController;
+use App\Http\Controllers\Admin\JadwalPeriksaController as AdminJadwalPeriksaController;
 use App\Http\Controllers\Admin\ObatController;
-use App\Http\Controllers\Dokter\JadwalPeriksaController;
+use App\Http\Controllers\Admin\PasienController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Dokter\JadwalPeriksaController as DokterJadwalPeriksaController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\PoliController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\RiwayatPoliController;
+use App\Http\Controllers\Profil\ProfileController;
 
 Route::get('/', function () {
     return view('welcome');
 });
-
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
@@ -23,25 +24,48 @@ Route::get('/register', [AuthController::class, 'showRegister']);
 Route::post('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
+// Route Admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
+
     Route::resource('polis', AdminPoliController::class);
+
+    Route::get('/riwayat-poli', [RiwayatPoliController::class, 'index'])
+    ->name('admin.riwayat-poli.index');
+
+    Route::get('/dokter/export', [DokterController::class, 'export'])->name('admin.dokter.export');
+    Route::get('/dokter/export/pdf', [DokterController::class, 'exportPdf'])->name('admin.dokter.export.pdf');
     Route::resource('dokter', DokterController::class);
+
+    Route::get('/pasien/export', [PasienController::class, 'export'])->name('admin.pasien.export');
+    Route::get('/pasien/export/pdf', [PasienController::class, 'exportPdf'])->name('admin.pasien.export.pdf');
     Route::resource('pasien', PasienController::class);
+
+    Route::get('/obat/export', [ObatController::class, 'export'])->name('admin.obat.export');
+    Route::get('/obat/export/pdf', [ObatController::class, 'exportPdf'])->name('admin.obat.export.pdf');
     Route::resource('obat', ObatController::class);
-    Route::resource('jadwal-periksa', JadwalPeriksaController::class)->names('admin.jadwal-periksa');
+    
+    Route::resource('jadwal-periksa', AdminJadwalPeriksaController::class)
+        ->names('admin.jadwal-periksa');
+    
+    Route::get('/riwayat-poli/{id}', [RiwayatPoliController::class, 'show'])
+    ->name('admin.riwayat-poli.show');
 });
 
-
+// Route Dokter
 Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () {
     Route::get('/dashboard', function () {
         return view('dokter.dashboard');
     })->name('dokter.dashboard');
-        
-    Route::resource('jadwal-periksa', JadwalPeriksaController::class)->names('dokter.jadwal-periksa');
+
+    Route::resource('jadwal-periksa', DokterJadwalPeriksaController::class)
+        ->names('dokter.jadwal-periksa');
 
     Route::get('/periksa-pasien', [PeriksaPasienController::class, 'index'])->name('periksa-pasien.index');
     Route::post('/periksa-pasien', [PeriksaPasienController::class, 'store'])->name('periksa-pasien.store');
@@ -51,7 +75,7 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () 
     Route::get('/riwayat-pasien/{id}', [RiwayatPasienController::class, 'show'])->name('riwayat-pasien.show');
 });
 
-
+// Route Pasien
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {
     Route::get('/dashboard', function () {
         return view('pasien.dashboard');
@@ -62,4 +86,3 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
     Route::post('/daftar', [PoliController::class, 'submit'])
         ->name('pasien.daftar.submit');
 });
-

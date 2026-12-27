@@ -1,16 +1,10 @@
 <x-layouts.app title="Jadwal Periksa">
     <div class="flex items-center justify-between mb-6">
         <h2 class="text-2xl font-bold text-slate-800">Data Jadwal Periksa</h2>
-        <a href="{{ route('dokter.jadwal-periksa.create') }}" class="btn bg-[#2d4499] hover:bg-[#1e2d6b] text-white border-none rounded-lg px-5">
+        <a href="{{ route('admin.jadwal-periksa.create') }}" class="btn bg-[#2d4499] hover:bg-[#1e2d6b] text-white border-none rounded-lg px-5">
             <i class="fas fa-plus"></i> Tambah Jadwal
         </a>
     </div>
-
-    @if(session('success'))
-    <div class="alert alert-success mb-4 rounded-xl shadow-sm">
-        <i class="fas fa-check-circle"></i> <span>{{ session('success') }}</span>
-    </div>
-    @endif
 
     <div class="card bg-base-100 shadow-md rounded-2 border">
         <div class="card-body p-0">
@@ -19,6 +13,7 @@
                     <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider">
                         <tr>
                             <th class="px-6 py-4">Hari</th>
+                            <th class="px-6 py-4">Nama Dokter</th>
                             <th class="px-6 py-4">Jam Mulai</th>
                             <th class="px-6 py-4">Jam Selesai</th>
                             <th class="px-6 py-4">Status</th>
@@ -29,6 +24,7 @@
                         @forelse($jadwals as $jadwal)
                         <tr class="hover:bg-slate-50 transition">
                             <td class="px-6 py-4 font-semibold text-slate-800">{{ $jadwal->hari }}</td>
+                            <td class="px-6 py-4 text-slate-600">{{ $jadwal->dokter->nama ?? $jadwal->dokter->name ?? '-' }}</td>
                             <td class="px-6 py-4 text-slate-500">{{ \Carbon\Carbon::parse($jadwal->jam_mulai)->format('H:i') }}</td>
                             <td class="px-6 py-4 text-slate-500">{{ \Carbon\Carbon::parse($jadwal->jam_selesai)->format('H:i') }}</td>
                             <td class="px-6 py-4">
@@ -38,10 +34,10 @@
                             </td>
                             <td class="px-6 py-4 text-right">
                                 <div class="flex justify-end gap-2">
-                                    <a href="{{ route('dokter.jadwal-periksa.edit', $jadwal->id) }}" class="btn btn-sm bg-amber-500 hover:bg-amber-600 text-white border-none rounded-lg px-4">
+                                    <a href="{{ route('admin.jadwal-periksa.edit', $jadwal->id) }}" class="btn btn-sm bg-amber-500 hover:bg-amber-600 text-white border-none rounded-lg px-4">
                                         <i class="fas fa-pen-to-square"></i> Edit
                                     </a>
-                                    <form action="{{ route('dokter.jadwal-periksa.destroy', $jadwal->id) }}" method="POST">
+                                    <form action="{{ route('admin.jadwal-periksa.destroy', $jadwal->id) }}" method="POST">
                                         @csrf @method('DELETE')
                                         <button type="submit" onclick="return confirm('Yakin hapus jadwal?')" class="btn btn-sm bg-red-500 hover:bg-red-600 text-white border-none rounded-lg px-4">
                                             <i class="fas fa-trash"></i> Hapus
@@ -52,7 +48,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="text-center py-14 text-slate-400">Belum ada jadwal periksa</td>
+                            <td colspan="6" class="text-center py-14 text-slate-400">Belum ada jadwal periksa</td>
                         </tr>
                         @endforelse
                     </tbody>

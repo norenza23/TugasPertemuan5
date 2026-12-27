@@ -3,30 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Obat; 
 
-class DaftarPoli extends Model
+class DetailPeriksa extends Model
 {
-    protected $table = 'daftar_poli';
+    protected $table = 'detail_periksa';
+    
+    public $timestamps = false; 
 
     protected $fillable = [
-        'id_pasien',
-        'id_jadwal',
-        'keluhan',
-        'no_antrian'
+        'id_periksa',
+        'id_obat'
     ];
 
-    public function pasien()
+    public function obat()
     {
-        return $this->belongsTo(User::class, 'id_pasien');
-    }
-
-    public function jadwalPeriksa()
-    {
-        return $this->belongsTo(JadwalPeriksa::class, 'id_jadwal');
-    }
-
-    public function periksas()
-    {
-        return $this->hasMany(Periksa::class, 'id_daftar_poli');
+        return $this->belongsTo(Obat::class, 'id_obat');
     }
 }

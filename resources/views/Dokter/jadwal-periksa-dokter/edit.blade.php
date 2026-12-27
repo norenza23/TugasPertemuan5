@@ -1,7 +1,8 @@
 <x-layouts.app title="Edit Jadwal Periksa">
     <div class="flex items-center gap-3 mb-6">
-        <a href="{{ route('dokter.jadwal-periksa.create') }}" class="flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 transition">
-            <i class="fas fa-arrow-left text-xs"></i>
+        <a href="{{ route('dokter.jadwal-periksa.index') }}"
+           class="btn btn-sm bg-slate-100 hover:bg-slate-200 text-slate-600 border-none rounded-lg px-3">
+            <i class="fas fa-arrow-left"></i>
         </a>
         <h2 class="text-xl font-bold text-slate-800">Edit Jadwal Periksa</h2>
     </div>
